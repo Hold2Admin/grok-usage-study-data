@@ -1,0 +1,250 @@
+{
+  "planMultiple": {
+    "ultra": 50,
+    "super": 15,
+    "source": "xAI published plan multiples of Plus (Ultra 50x, Super 15x)"
+  },
+  "rules": {
+    "spilloverMinTokens": 1000000,
+    "_spillover": "A week ran out when on_demand/credits tokens after included usage stops total >= this (smaller spillover is treated as lasting the week).",
+    "onDemandOffGapHours": 12,
+    "_onDemandOff": "Seats with onDemand=off show no spillover; there a week ran out when included usage stops >= this many hours before the week ends and the seat is idle afterward.",
+    "fastMaxDays": 5,
+    "pacedMinTokensIfNeverRanOut": 2200000000,
+    "minCoverageStartHours": 12,
+    "_coverage": "A week is skipped if the CSV's first event is more than this many hours after the week start (partial week).",
+    "spilloverGraceHours": 1,
+    "_grace": "Spillover in the first hour after a reset is the previous cycle draining and is ignored.",
+    "countAfterRunOut": false,
+    "_countAfter": "Weekly cap = included tokens at the moment the week ran out; curve is flat afterward.",
+    "plateauShare": 0.97,
+    "plateauMinIdleDays": 1,
+    "_plateau": "A finished week with no spillover (or spillover >= 1 day after it) ran out when it reached 97% of its final included total with >= 1 day left (meter hit 100% with on-demand off/unused)."
+  },
+  "sources": [
+    {
+      "source_id": "hold2llc",
+      "file": "data/hold2llc.csv",
+      "plan": "ultra",
+      "data_sharing": "off",
+      "on_demand": "on",
+      "reset": {
+        "weekly": {
+          "tz": "America/New_York",
+          "weekday": 3,
+          "time": "20:38"
+        }
+      },
+      "data_sharing_from": [
+        {
+          "since": "2026-12-18T01:38:00Z",
+          "value": "on"
+        }
+      ],
+      "exclude_weeks_containing": [
+        "2026-11-09"
+      ],
+      "rows": 145122,
+      "first_event_utc": "2026-11-01T00:22:26.914Z",
+      "last_event_utc": "2026-12-18T13:59:19.158Z"
+    },
+    {
+      "source_id": "warrtalon",
+      "file": "data/warrtalon.csv",
+      "plan": "ultra",
+      "data_sharing": "on",
+      "on_demand": "off",
+      "reset": {
+        "starts": [
+          "2026-12-06T06:47:30Z",
+          "2026-12-12T04:49:00Z"
+        ],
+        "thenEveryDays": 7
+      },
+      "rows": 42463,
+      "first_event_utc": "2026-12-06T06:47:30.989Z",
+      "last_event_utc": "2026-12-17T16:35:31.390Z"
+    },
+    {
+      "source_id": "cindergolf",
+      "file": "data/cindergolf.csv",
+      "plan": "ultra",
+      "data_sharing": "on",
+      "on_demand": "off",
+      "reset": {
+        "starts": [
+          "2026-12-16T14:35:08Z"
+        ],
+        "thenEveryDays": 7
+      },
+      "rows": 14848,
+      "first_event_utc": "2026-12-16T14:35:08.396Z",
+      "last_event_utc": "2026-12-18T14:00:47.118Z"
+    },
+    {
+      "source_id": "community-1-ultra",
+      "file": "data/community-1-ultra.csv",
+      "plan": "ultra",
+      "data_sharing": "on",
+      "on_demand": "on",
+      "reset": {
+        "weekly": {
+          "tz": "America/Los_Angeles",
+          "weekday": 1,
+          "time": "07:45"
+        }
+      },
+      "exclude_weeks_containing": [
+        "2026-11-09"
+      ],
+      "rows": 223113,
+      "first_event_utc": "2026-10-09T23:30:55Z",
+      "last_event_utc": "2026-12-11T17:42:55Z"
+    },
+    {
+      "source_id": "community-2-team-ultra",
+      "file": "data/community-2-team-ultra.csv",
+      "plan": "team-ultra",
+      "data_sharing": "unknown",
+      "on_demand": "on",
+      "reset": {
+        "starts": [
+          "2026-11-29T12:27:31Z"
+        ],
+        "thenEveryDays": 7
+      },
+      "usage_types": [
+        "included"
+      ],
+      "max_weeks": 1,
+      "outlier": true,
+      "rows": 128500,
+      "first_event_utc": "2026-11-23T14:01:58Z",
+      "last_event_utc": "2026-12-07T17:20:25Z"
+    },
+    {
+      "source_id": "community-3-super",
+      "file": "data/community-3-super.csv",
+      "plan": "super",
+      "data_sharing": "on",
+      "on_demand": "on",
+      "reset": {
+        "starts": [
+          "2026-11-15T21:22:00Z"
+        ],
+        "thenEveryDays": 7
+      },
+      "rows": 29297,
+      "first_event_utc": "2026-11-15T21:29:20.310Z",
+      "last_event_utc": "2026-12-11T20:35:41.642Z"
+    },
+    {
+      "source_id": "community-3-ultra",
+      "file": "data/community-3-ultra.csv",
+      "plan": "ultra",
+      "data_sharing": "on",
+      "on_demand": "on",
+      "reset": {
+        "starts": [
+          "2026-12-11T22:52:44Z",
+          "2026-12-13T21:22:00Z"
+        ],
+        "cycleEnds": [
+          "2026-12-13T21:22:00Z"
+        ],
+        "thenEveryDays": 7
+      },
+      "data_sharing_from": [
+        {
+          "since": "2026-12-13T21:22:00Z",
+          "value": "off"
+        }
+      ],
+      "rows": 16412,
+      "first_event_utc": "2026-12-11T22:52:44.632Z",
+      "last_event_utc": "2026-12-18T16:40:55.798Z"
+    },
+    {
+      "source_id": "community-4-super",
+      "file": "data/community-4-super.csv",
+      "plan": "super",
+      "data_sharing": "unknown",
+      "on_demand": "off",
+      "reset": {
+        "weekly": {
+          "tz": "UTC",
+          "weekday": 1,
+          "time": "00:00"
+        }
+      },
+      "exclude_weeks_containing": [
+        "2026-11-09"
+      ],
+      "rows": 19,
+      "first_event_utc": "2026-12-15T00:00:00Z",
+      "last_event_utc": "2026-12-15T21:00:00Z"
+    },
+    {
+      "source_id": "community-4-ultra",
+      "file": "data/community-4-ultra.csv",
+      "plan": "ultra",
+      "data_sharing": "unknown",
+      "on_demand": "off",
+      "reset": {
+        "weekly": {
+          "tz": "UTC",
+          "weekday": 1,
+          "time": "22:00"
+        }
+      },
+      "exclude_weeks_containing": [
+        "2026-11-09"
+      ],
+      "rows": 36,
+      "first_event_utc": "2026-12-15T22:00:00Z",
+      "last_event_utc": "2026-12-18T01:00:00Z"
+    }
+  ],
+  "meters": [
+    {
+      "source_id": "community-3-ultra",
+      "cycle_start": "2026-12-11T22:52:44Z",
+      "pct": 0.57
+    },
+    {
+      "source_id": "hold2llc",
+      "cycle_start": "2026-12-11T01:38:00Z",
+      "pct": 1
+    },
+    {
+      "source_id": "warrtalon",
+      "cycle_start": "2026-12-12T04:49:00Z",
+      "pct": 1
+    },
+    {
+      "source_id": "community-4-super",
+      "cycle_start": "2026-12-15T00:00:00Z",
+      "pct": 1
+    },
+    {
+      "source_id": "community-4-ultra",
+      "cycle_start": "2026-12-15T22:00:00Z",
+      "pct": 0.99
+    },
+    {
+      "source_id": "hold2llc",
+      "cycle_start": "2026-12-18T01:38:00Z",
+      "pct": 0.09
+    },
+    {
+      "source_id": "cindergolf",
+      "cycle_start": "2026-12-16T14:35:08Z",
+      "pct": 0.32
+    },
+    {
+      "source_id": "community-3-ultra",
+      "cycle_start": "2026-12-13T21:22:00Z",
+      "pct": 0.703
+    }
+  ]
+}
